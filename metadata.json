@@ -1,0 +1,6 @@
+{
+  "name": "ESP32 旋钮屏红绿灯界面",
+  "description": "专为 ESP32 圆形旋钮屏设计的极简红绿灯、倒计时与距离交互界面预览与参数规范。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

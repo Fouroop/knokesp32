@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Outfit", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #090a0d;
+    color: #f2f3f5;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.font-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.font-spec {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision hairline range slider */
+input[type="range"].knob-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].knob-slider:focus {
+  outline: none;
+}
+
+input[type="range"].knob-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].knob-slider::-webkit-slider-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #f5f6f8;
+  border: 2px solid #12141a;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  -webkit-appearance: none;
+  margin-top: -6px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].knob-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type="range"].knob-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+input[type="range"].knob-slider::-moz-range-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].knob-slider::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border-radius: 9999px;
+  background: #f5f6f8;
+  border: 2px solid #12141a;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Anodized wine-red / burgundy CNC aluminum base & knurled ring */
+.knob-burgundy-base {
+  background: conic-gradient(
+    from 215deg,
+    #7e172c 0deg,
+    #450a17 56deg,
+    #25040c 132deg,
+    #681224 205deg,
+    #99233b 248deg,
+    #380712 310deg,
+    #7e172c 360deg
+  );
+}
+
+.knob-knurl {
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 205, 214, 0.14) 0deg 0.85deg,
+      rgba(22, 2, 7, 0.72) 0.85deg 2.2deg,
+      rgba(165, 36, 62, 0.18) 2.2deg 3.6deg
+    );
+}
+
+.knob-chamfer {
+  background: conic-gradient(
+    from 215deg,
+    #b3364f 0deg,
+    #4d0c1b 52deg,
+    #28050d 128deg,
+    #861b31 205deg,
+    #c94962 248deg,
+    #3f0915 308deg,
+    #b3364f 360deg
+  );
+}
+
+.studio-backdrop {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 28%, transparent 58%),
+    #090a0d;
+}
+
+@keyframes screen-breathe {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.signal-breathe {
+  animation: screen-breathe 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-breathe {
+    animation: none;
+  }
+}
